@@ -1,0 +1,7 @@
+title: DevelopSpace Wiki Archive
+# Folder the site is served from. Set to "" when it moves to wiki.developspace.net.
+baseurl: /wiki-archive
+exclude: [convert.py]
+defaults:
+  - scope: {path: ""}
+    values: {layout: page}

@@ -109,7 +109,9 @@ def credited(rows, summary):
 
 def front_matter(title, date, credits, redirect):
     q = lambda s: json.dumps(s, ensure_ascii=False)
-    out = ["---", f"title: {q(title)}", f"permalink: {q(page_url(title))}", f"last_edit: {date}"]
+    # File pages end in .jpg, .pdf...: without .html the server would send the page as an image
+    permalink = page_url(title) + (".html" if title.startswith("File:") else "")
+    out = ["---", f"title: {q(title)}", f"permalink: {q(permalink)}", f"last_edit: {date}"]
     if redirect:
         out.append(f"redirect_to: {q(page_url(redirect))}")
     out.append("contributors:" if credits else "contributors: []")

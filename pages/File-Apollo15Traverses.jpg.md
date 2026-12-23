@@ -1,6 +1,6 @@
 ---
 title: "File:Apollo15Traverses.jpg"
-permalink: "/File:Apollo15Traverses.jpg"
+permalink: "/File:Apollo15Traverses.jpg.html"
 last_edit: 2007-05-08
 contributors:
   - {name: "Hofstetter", edits: 1, percent: 0}
