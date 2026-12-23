@@ -132,7 +132,7 @@ The following repository contains our IAC 2010 abstract.
 
 [Subversion](/SVN) version control system used to store files associated with this project. Repository is available at <http://svn.developspace.net/svn/minmars/>. For more information on how to use the repository, see the [SVN](/SVN) page.
 
-Read-only access to the repository is available to anyone. For write access, please contact *email removed*.
+Read-only access to the repository is available to anyone. For write access, please contact <info@developspace.net>.
 
 # Additional Information
 

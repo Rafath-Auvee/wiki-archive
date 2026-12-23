@@ -8,12 +8,13 @@ XML = HERE / "../dumps/wiki-current-2026-11-30.xml.gz"
 IMAGES = HERE / "../dumps/images-2026-11-30.tar.gz"
 CREDITS = HERE / "../review/contributors-by-page.csv"
 SUMMARY = HERE / "../review/pages.csv"
-PAGES = ["Main Page", "MinMars", "Minimalist Human Mars Mission", "MinMars/Surface Power", "MATLAB Simulation", "Ethylene", "File:Apollo15Traverses.jpg"]
+PAGES = ["Main Page", "MinMars", "Minimalist Human Mars Mission", "MinMars/Surface Power", "MATLAB Simulation", "Ethylene", "File:Apollo15Traverses.jpg",
+         "File:Simulation.zip", "File:Sim 2007 Oct 1.zip", "File:IAC 2008 Minimalist Mars.pdf", "File:AIAA2007-OpeningSpaceforHumanity.pdf"]
 PANDOC = ["docker", "run", "--rm", "-i", "--network", "none", "pandoc/core:3.8", "--wrap=none"]
 NSX = "{http://www.mediawiki.org/xml/export-0.11/}"
 INTERWIKI = {"dsorg": "https://developspace.org/", "g": "http://www.google.com/search?q=",
              "svn": "http://svn.developspace.net/svn/", "wp": "http://en.wikipedia.org/wiki/"}
-EMAIL = re.compile(r"(?:mailto:)?[\w.+-]+(?:@(?!developspace\.org\b)[\w-]+(?:\.[\w-]+)+| at [\w-]+(?: dot [\w-]+)+)", re.I)
+EMAIL = re.compile(r"(?:mailto:)?[\w.+-]+(?:@(?!developspace\.(?:org|net)\b)[\w-]+(?:\.[\w-]+)+| at [\w-]+(?: dot [\w-]+)+)", re.I)
 PICTURE = re.compile(r"\.(jpe?g|png|gif|svg)$", re.I)
 OPTION = re.compile(r"(thumb|thumbnail|frame|frameless|border|left|right|center|none|upright(=.*)?|(alt|link|page|class|lang)=.*|\d*x?\d+px)$")
 
@@ -79,7 +80,9 @@ def pandoc(text, src, dst):
 
 def to_markdown(title, text, files):
     if title.startswith("File:"):
-        text = f"[[{title}]]\n\n{text}"
+        name = title.removeprefix("File:")
+        # Pictures are shown; other files get a download link
+        text = (f"[[{title}]]" if PICTURE.search(name) else f"[[Media:{name}|Download {name}]]") + f"\n\n{text}"
     text = re.sub(r"\[\[\s*(?:Image|File)\s*:([^\[\]]+)\]\]", embed, text, flags=re.I)
     text = re.sub(r"\[(mailto:[^\s\]]+)[^\]]*\]", lambda m: m[0] if not EMAIL.search(m[1]) else m[1], text)
     text = EMAIL.sub("''email removed''", text)
@@ -144,6 +147,7 @@ def check():
     assert person("10.0.0.1") == person("2001:db8::1") == "Anonymous" and person("Hallam") == "Hallam"
 
     assert EMAIL.sub("X", "(hallam at mit dot edu) a.b@mit.edu info@developspace.org") == "(X) X info@developspace.org"
+    assert not EMAIL.search("info@developspace.net")
     assert credited([], "Pwooster 100%; Spam 0%") == [{"user": "Pwooster", "percent": "100"}]
 
 
