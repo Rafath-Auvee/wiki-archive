@@ -1,58 +1,95 @@
 {%- assign href = 'href="' | append: site.baseurl | append: '/' -%}
 {%- assign src = 'src="' | append: site.baseurl | append: '/' -%}
+{%- assign body = content | replace: 'href="/', href | replace: 'src="/', src -%}
+{%- comment %} Captions describe the images; wide tables scroll, so the keyboard must reach them. {% endcomment -%}
+{%- assign body = body | replace: '<img src', '<img alt="" src' -%}
+{%- unless page.title == 'Main Page' -%}{%- assign body = body | replace: '<table>', '<table tabindex="0">' -%}{%- endunless -%}
+{%- comment %} The page title is the only h1, so pages that use h1 for sections move down one level. {% endcomment -%}
+{%- if body contains '<h1' -%}
+{%- assign body = body | replace: '<h4', '<h5' | replace: '</h4', '</h5' | replace: '<h3', '<h4' | replace: '</h3', '</h4' | replace: '<h2', '<h3' | replace: '</h2', '</h3' | replace: '<h1', '<h2' | replace: '</h1', '</h2' -%}
+{%- endif -%}
+{%- assign prefix = page.title | slice: 0, 5 -%}
+{%- assign kind = 'text' -%}
+{%- if page.title == 'Main Page' -%}{%- assign kind = 'home' -%}{%- elsif prefix == 'File:' -%}{%- assign kind = 'file' -%}{%- endif -%}
+{%- capture toc -%}
+{%- if kind == 'text' -%}
+{%- assign parts = body | split: '<h' -%}
+{%- for part in parts offset: 1 -%}
+{%- assign level = part | slice: 0 -%}
+{%- if part contains 'id="' and '234' contains level -%}
+{%- assign bits = part | split: 'id="' -%}
+{%- assign id = bits[1] | split: '"' | first -%}
+{%- assign text = part | split: '</h' | first | prepend: '<h' | strip_html | strip -%}
+<li class="l{{ level }}"><a href="#{{ id }}">{{ text }}</a></li>
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+{%- endcapture -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+<meta name="description" content="{{ page.title | escape }}, from the archived DevelopSpace wiki.">
+<link rel="icon" href="{{ site.baseurl }}/w/images/logo_small.png">
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/site.css">
 {%- if page.redirect_to %}
 <meta http-equiv="refresh" content="0; url={{ site.baseurl }}{{ page.redirect_to }}">
 <link rel="canonical" href="{{ site.baseurl }}{{ page.redirect_to }}">
 {%- endif %}
-<style>
-body { margin: 0; padding: 1rem clamp(1rem, 2vw, 2.5rem); font: 1rem/1.6 sans-serif; color: #222; background: #fff; overflow-wrap: break-word; }
-a { color: #0645ad; }
-img { max-width: 100%; height: auto; }
-figure { margin: 1rem 0; }
-table { display: block; overflow-x: auto; border-collapse: collapse; }
-th, td { padding: .3rem .6rem; vertical-align: top; text-align: left; }
-{%- if page.title == "Main Page" %}
-/* The Main Page uses tables for layout: full width, no lines, stacked on small screens */
-table { display: table; width: 100%; }
-td[style*="56%"] table { width: auto; }
-td[style*="56%"] p, h2 p { margin: .3rem 0; }
-th:empty { display: none; }
-@media (max-width: 45rem) {
-  table, thead, tbody, tr, th, td { display: block; width: auto !important; white-space: normal !important; }
-  td:empty { display: none; }
-  td.MainPageBG { margin-bottom: 1rem; }
-}
-{%- else %}
-th, td { border: 1px solid #ccc; }
-{%- endif %}
-header a { display: inline-flex; align-items: center; gap: .75rem; }
-header img { width: 72px; }
-header { padding: 0 0 .5rem; border-bottom: 1px solid #ccc; }
-footer { margin-top: 2rem; padding: .5rem 0; border-top: 1px solid #ccc; font-size: .9rem; }
-</style>
 </head>
-<body>
-<header><a href="{{ site.baseurl }}/Main_Page"><img src="{{ site.baseurl }}/w/images/logo_small.png" alt="" width="145" height="121">{{ site.title | escape }}</a></header>
-<main>
+<body class="{{ kind }}">
+<a class="skip" href="#content">Skip to content</a>
+<header>
+<a class="logo" href="{{ site.baseurl }}/Main_Page"><img src="{{ site.baseurl }}/w/images/logo_small.png" alt="DevelopSpace wiki archive, Main Page" width="145" height="121"></a>
+<button type="button" popovertarget="menu">Menu</button>
+<nav id="menu" popover aria-label="Wiki">
+<ul>
+{% include nav-link.html url="/Main_Page" name="Main Page" %}
+{% include nav-link.html url="/DevelopSpace:About" name="About Us" %}
+{% include nav-link.html url="/Projects" name="Projects" %}
+{% include nav-link.html url="/Reference_Library" name="Reference Library" %}
+{% include nav-link.html url="/Special:Categories" name="Category Listing" %}
+{% include nav-link.html url="/People" name="People" %}
+</ul>
+{%- comment %} ponytail: lists every converted page; remove this block when the full wiki is converted. {% endcomment %}
+{%- assign samples = site.pages | where_exp: "p", "p.last_edit" | sort: "title" %}
+{%- for group in (1..2) %}
+<h2>Sample {% if group == 1 %}pages{% else %}files{% endif %}</h2>
+<ul>
+{%- for p in samples %}
+{%- assign p_group = 1 %}{% if p.title contains "File:" %}{% assign p_group = 2 %}{% endif %}
+{%- if p.redirect_to or p.title == "Main Page" or p_group != group %}{% continue %}{% endif %}
+<li><a href="{{ site.baseurl }}{{ p.url | remove: '.html' }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title | remove_first: "File:" | escape }}</a></li>
+{%- endfor %}
+</ul>
+{%- endfor %}
+</nav>
+</header>
+<main id="content" tabindex="-1">
+<p class="notice">This is an archived copy, kept for historical purposes. For current information, visit <a href="https://developspace.org/">DevelopSpace.org</a>.</p>
 <h1>{{ page.title | escape }}</h1>
+<div class="page{% if toc contains '<li' %} has-toc{% endif %}">
+{%- if toc contains '<li' %}
+<details class="toc" open><summary>Contents</summary><ul>{{ toc }}</ul></details>
+{%- endif %}
+<article>
 {% if page.redirect_to %}<p>This page has moved to <a href="{{ site.baseurl }}{{ page.redirect_to }}">{{ page.redirect_to | remove_first: "/" | replace: "_", " " }}</a>.</p>
-{% else %}{{ content | replace: 'href="/', href | replace: 'src="/', src }}{% endif %}
-</main>
-<footer>
+{% else %}{{ body }}{% endif %}
+</article>
 {%- if page.last_edit %}
-<p>Last edited on the original wiki: {{ page.last_edit | date: "%-d %B %Y" }}</p>
-{%- endif %}
+<footer>
+<dl>
+<div><dt>Last edited</dt><dd>{{ page.last_edit | date: "%-d %B %Y" }}</dd></div>
 {%- if page.contributors.size > 0 %}
-<p>Contributors (estimated share of the current text):
-{% for c in page.contributors %}{{ c.name | escape }}{% if c.percent > 0 %} ({{ c.percent }}%){% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+<div><dt>Contributors</dt><dd>{% for c in page.contributors %}{{ c.name | escape }}{% if c.percent > 0 %} ({{ c.percent }}%){% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}<small>Estimated share of the current text</small></dd></div>
 {%- endif %}
-<p>License was not recorded.</p>
+<div><dt>License</dt><dd>Not recorded on the original wiki</dd></div>
+</dl>
 </footer>
+{%- endif %}
+</div>
+</main>
 </body>
 </html>

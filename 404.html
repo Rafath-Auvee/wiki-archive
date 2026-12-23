@@ -1,0 +1,13 @@
+---
+title: Page not found
+permalink: /404.html
+---
+<p>This page is not in the archive yet. The preview holds only a small sample of the wiki.</p>
+<p><a id="original" href="https://wiki.developspace.net/Main_Page">Open the original wiki</a> or go to the <a href="/Main_Page">Main Page</a>.</p>
+<script>
+// Remove with this preview: the old wiki will be switched off.
+const path = location.pathname.replace("{{ site.baseurl }}", "");
+const link = document.getElementById("original");
+link.href = "https://wiki.developspace.net" + path;
+link.textContent = "Open this page on the original wiki";
+</script>

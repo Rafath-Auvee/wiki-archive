@@ -1,0 +1,3 @@
+{%- comment %} Links only to pages that exist, so menu entries light up as pages are converted. {% endcomment -%}
+{%- assign found = site.pages | where: "url", include.url | first -%}
+<li>{% if found %}<a href="{{ site.baseurl }}{{ include.url }}"{% if page.url == include.url %} aria-current="page"{% endif %}>{{ include.name }}</a>{% else %}<span title="Not converted yet">{{ include.name }}</span>{% endif %}</li>

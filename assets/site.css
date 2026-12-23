@@ -1,0 +1,119 @@
+/* Fonts and files are all local, so the archive never depends on another service. */
+:root {
+  --ground: #fff; --panel: #f4f6f8; --ink: #1d2329; --muted: #56616c; --line: #d3d9df; --accent: #0060a8;
+  --serif: "Linux Libertine", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Liberation Sans", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1.5rem; }
+body { margin: 0; display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: 100vh; font: 1.0625rem/1.65 var(--sans); color: var(--ink); background: var(--ground); overflow-wrap: break-word; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+main:focus { outline: 0; }
+::selection { background: #ffd899; }
+img { max-width: 100%; height: auto; }
+.skip { position: absolute; left: -99rem; z-index: 2; padding: .75rem 1rem; background: var(--ground); }
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* Side menu */
+header { padding: 1.5rem 1.25rem; background: var(--panel); border-right: 1px solid var(--line); }
+.logo { display: block; width: fit-content; margin: 0 auto 1.25rem; }
+.logo img { display: block; }
+header button { display: none; }
+#menu { display: block; position: static; width: auto; margin: 0; padding: 0; border: 0; color: inherit; background: none; font-size: .9375rem; line-height: 1.4; }
+#menu h2 { margin: 1.5rem 0 .35rem; padding: 0 .6rem .35rem; border-bottom: 1px solid var(--line); font-size: .875rem; font-weight: 600; color: var(--muted); }
+#menu ul { margin: 0; padding: 0; list-style: none; }
+#menu a, #menu span { display: block; padding: .4rem .6rem; border-left: 3px solid transparent; text-decoration: none; }
+#menu span { color: var(--muted); }
+#menu a:hover { border-color: var(--line); text-decoration: underline; }
+#menu [aria-current] { border-color: var(--accent); background: var(--ground); color: var(--ink); font-weight: 600; }
+
+/* Page */
+main { padding: 1.5rem clamp(1.25rem, 3vw, 3.5rem) 4rem; }
+main > * { max-width: 100rem; margin-inline: auto; }
+.notice { margin-block: 0 1.75rem; font-size: .9375rem; color: var(--muted); }
+h1, h2, h3, h4 { line-height: 1.25; text-wrap: balance; }
+h1, article h2 { font-family: var(--serif); font-weight: 400; }
+h1 { margin-block: 0 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); }
+article h2 { margin: 2.75rem 0 1rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); font-size: 1.65rem; }
+article h3 { margin: 2rem 0 .6rem; font-size: 1.2rem; }
+article h4 { margin: 1.5rem 0 .5rem; font-size: 1.0625rem; }
+article > :first-child { margin-top: 0; }
+p, ul, ol { margin-block: 0 1rem; }
+article li { margin-bottom: .3rem; }
+article li > ul { margin: .3rem 0 0; }
+code, pre { font: .9em ui-monospace, "Liberation Mono", monospace; background: var(--panel); }
+pre { padding: 1rem; overflow-x: auto; }
+figure { width: fit-content; max-width: 100%; margin: 1.5rem 0; padding: .6rem; border: 1px solid var(--line); background: var(--panel); }
+figure img { display: block; }
+figcaption { padding-top: .5rem; font-size: .9375rem; color: var(--muted); }
+article table { display: block; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse; font-size: .9688rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+th, td { padding: .55rem .8rem; border: 1px solid var(--line); vertical-align: top; text-align: left; }
+th { background: var(--panel); }
+sub, sup { line-height: 0; }
+
+/* Contents and page details */
+.toc { margin-bottom: 1.75rem; padding: .9rem 1.1rem; border: 1px solid var(--line); background: var(--panel); font-size: .9375rem; line-height: 1.4; }
+.toc summary { font-weight: 600; cursor: pointer; }
+.toc ul { margin: .5rem 0 0; padding: 0; list-style: none; }
+.toc a { display: block; padding: .3rem 0; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.toc .l3 { padding-left: 1rem; }
+.toc .l4 { padding-left: 2rem; }
+footer { margin-top: 3rem; padding: 1.1rem 1.25rem; border-top: 3px solid var(--accent); background: var(--panel); font-size: .9375rem; line-height: 1.5; }
+dl { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 0; }
+dt { font-weight: 600; }
+dd { margin: 0; }
+small { display: block; font-size: .875rem; color: var(--muted); }
+.file article > p:first-child > a { display: inline-block; padding: .7rem 1.1rem; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+.file article > p:first-child > a:hover { text-decoration: underline; }
+
+@media (min-width: 80rem) {
+  .text .page { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 0 3.5rem; align-items: start; }
+  .text article, .text footer { grid-column: 1; max-width: 62rem; }
+  .toc { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; }
+  .text .page:not(.has-toc) footer { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .text .page:not(.has-toc) dl { display: grid; }
+}
+
+/* Main Page: the old wiki used tables for layout. Box colors are inline in the page. */
+.home article table { display: table; width: 100%; margin: 0; font-size: inherit; line-height: inherit; }
+.home th, .home td { padding: 0; border: 0; background: none; }
+.home article > table:nth-of-type(2) thead { display: none; }
+.home article > table { margin-bottom: 1rem; }
+.home article > table:first-of-type { border: 1px solid var(--line); background: var(--panel); }
+.home article > table:first-of-type td { padding: .6rem 1.1rem; vertical-align: middle; }
+.home article > table:first-of-type td td { padding: 0; text-align: left !important; }
+.home article > table:first-of-type table { width: auto; }
+.home article > table:first-of-type p { margin: .15rem 0; }
+.home article > table:first-of-type ul { margin: 0; }
+.home td.MainPageBG { padding: .6rem; }
+.home td.MainPageBG div { padding: .75rem .6rem 0 !important; }
+.home td.MainPageBG + td:empty { width: 1rem; min-width: 1rem; }
+.home td h2 { margin: 0 !important; padding: .55rem .75rem !important; font-size: 1.3rem !important; font-weight: 400 !important; }
+.home td h2 p { margin: 0; }
+
+@media (max-width: 56rem) {
+  body { display: block; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: .6rem 1.25rem; border: 0; border-bottom: 1px solid var(--line); }
+  .logo { margin: 0; }
+  .logo img { width: 72px; }
+  header button { display: block; min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid var(--accent); background: var(--ground); color: var(--accent); font: 600 1rem var(--sans); cursor: pointer; }
+  header button:hover { background: var(--accent); color: #fff; }
+  #menu:not(:popover-open) { display: none; }
+  #menu { position: fixed; inset: 0 0 0 auto; width: min(20rem, 85vw); height: 100%; overflow-y: auto; padding: 1.25rem; border-left: 1px solid var(--line); background: var(--panel); font-size: 1rem; }
+  #menu a, #menu span { padding-block: .65rem; }
+  #menu::backdrop { background: rgb(29 35 41 / .5); }
+  .toc:has(.l3) :is(.l3, .l4) { display: none; }
+  .toc a { padding: .5rem 0; }
+}
+@media (max-width: 45rem) {
+  .home article :is(table, thead, tbody, tr, th, td) { display: block; width: auto !important; white-space: normal !important; }
+  .home td:empty { display: none !important; }
+  .home td.MainPageBG { margin-bottom: 1rem; }
+}
+@media print {
+  body { display: block; }
+  header, .toc, .skip { display: none; }
+}
