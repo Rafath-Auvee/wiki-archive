@@ -11,22 +11,34 @@
 <link rel="canonical" href="{{ site.baseurl }}{{ page.redirect_to }}">
 {%- endif %}
 <style>
-body { max-width: 60rem; margin: 0 auto; padding: 1rem; font: 1rem/1.6 sans-serif; color: #222; background: #fff; overflow-wrap: break-word; }
+body { margin: 0; padding: 1rem clamp(1rem, 2vw, 2.5rem); font: 1rem/1.6 sans-serif; color: #222; background: #fff; overflow-wrap: break-word; }
 a { color: #0645ad; }
 img { max-width: 100%; height: auto; }
 figure { margin: 1rem 0; }
 table { display: block; overflow-x: auto; border-collapse: collapse; }
 th, td { padding: .3rem .6rem; vertical-align: top; text-align: left; }
-{%- comment %} The Main Page uses tables for layout, so no lines there. {% endcomment %}
-{%- unless page.title == "Main Page" %}
+{%- if page.title == "Main Page" %}
+/* The Main Page uses tables for layout: full width, no lines, stacked on small screens */
+table { display: table; width: 100%; }
+td[style*="56%"] table { width: auto; }
+td[style*="56%"] p, h2 p { margin: .3rem 0; }
+th:empty { display: none; }
+@media (max-width: 45rem) {
+  table, thead, tbody, tr, th, td { display: block; width: auto !important; white-space: normal !important; }
+  td:empty { display: none; }
+  td.MainPageBG { margin-bottom: 1rem; }
+}
+{%- else %}
 th, td { border: 1px solid #ccc; }
-{%- endunless %}
-header { padding: .5rem 0; border-bottom: 1px solid #ccc; }
+{%- endif %}
+header a { display: inline-flex; align-items: center; gap: .75rem; }
+header img { width: 72px; }
+header { padding: 0 0 .5rem; border-bottom: 1px solid #ccc; }
 footer { margin-top: 2rem; padding: .5rem 0; border-top: 1px solid #ccc; font-size: .9rem; }
 </style>
 </head>
 <body>
-<header><a href="{{ site.baseurl }}/Main_Page">{{ site.title | escape }}</a></header>
+<header><a href="{{ site.baseurl }}/Main_Page"><img src="{{ site.baseurl }}/w/images/logo_small.png" alt="" width="145" height="121">{{ site.title | escape }}</a></header>
 <main>
 <h1>{{ page.title | escape }}</h1>
 {% if page.redirect_to %}<p>This page has moved to <a href="{{ site.baseurl }}{{ page.redirect_to }}">{{ page.redirect_to | remove_first: "/" | replace: "_", " " }}</a>.</p>
